@@ -252,7 +252,6 @@
     gap: 0;
   }
 
-  /* Фото прижато к левому краю, без отступов */
   .moments__photo { 
     width: 100%;
     display: block;
@@ -389,8 +388,7 @@
 
   @media (max-width: 768px) {
     .moments__grid { grid-template-columns: 1fr; gap: 0; }
-    .moments__content { order: 2; padding: 30px 24px; text-align: center; }
-    .moments__photo { order: 1; }
+    .moments__content { padding: 30px 24px; text-align: center; }
     
     .hero__names { flex-direction: column; gap: 0; }
   }
@@ -399,7 +397,7 @@
 <body>
 
 <!-- ================= МУЗЫКА ================= -->
-<audio id="bgMusic" src="Женя Трофимов feat. Комната Культуры - Лед, что поет о любви (OST Челюскин Первые).mp3" loop preload="auto"></audio>
+<audio id="bgMusic" src="Женя Трофимов feat. Комната Культуры - Лед, что поет о любви (OST Челюскин Первые).mp3" preload="auto"></audio>
 
 <!-- ================= ГЛАВНЫЙ ЭКРАН ================= -->
 <section class="hero">
@@ -466,16 +464,16 @@
 <!-- ================= НАШИ МОМЕНТЫ (Темный) ================= -->
 <section class="moments" id="moments">
   <div class="moments__grid">
-    <!-- ФОТО ПЕРВОЕ — прижато к левому краю -->
-    <div class="moments__photo reveal-photo">
-      <img src="2026-11-30 17.30.39-Photoroom.png" alt="Моменты">
-    </div>
-    <!-- ТЕКСТ ВТОРОЙ -->
+    <!-- ТЕКСТ ПЕРВЫЙ -->
     <div class="moments__content">
       <h2 class="block__title reveal-blur">Наши моменты</h2>
       <p class="moments__text">
         Мы бережно храним каждое мгновение нашей истории. Спасибо, что вы рядом.
       </p>
+    </div>
+    <!-- ФОТО ВТОРОЕ — прижато к правому краю без отступов -->
+    <div class="moments__photo reveal-photo">
+      <img src="2026-11-30 17.30.39-Photoroom.png" alt="Моменты">
     </div>
   </div>
 </section>
@@ -594,59 +592,84 @@
 
   document.querySelectorAll('.reveal-blur, .reveal-photo, .timing__list, #rsvpForm').forEach(el => observer.observe(el));
 
-  /* ================= МУЗЫКА: автозапуск с 23 секунды ================= */
+  /* ================= МУЗЫКА: надёжный запуск с 23 секунды ================= */
   (function () {
     const music = document.getElementById('bgMusic');
     if (!music) return;
 
-    const START_AT = 23; // секунда, с которой начинаем
+    const START_AT = 23;      // секунда старта
     music.volume = 0.4;
+    music.loop = false;       // луп обрабатываем сами, чтобы каждый раз начинать с 23-й
+    music.preload = 'auto';
 
-    // Устанавливаем позицию, когда метаданные загружены
+    let isStarted = false;    // музыка хоть раз реально заиграла
+
+    // Перемотка на нужную секунду — только когда метаданные доступны
     function seekToStart() {
       try {
-        if (isFinite(music.duration) && music.duration > START_AT) {
-          music.currentTime = START_AT;
-        } else {
-          music.currentTime = START_AT;
+        if (music.readyState >= 1 && isFinite(music.duration) && music.duration > START_AT + 1) {
+          if (Math.abs(music.currentTime - START_AT) > 1) {
+            music.currentTime = START_AT;
+          }
         }
-      } catch (e) { /* игнорируем */ }
+      } catch (e) { /* ничего */ }
     }
 
-    music.addEventListener('loadedmetadata', seekToStart);
-
-    // Попытка автоплея
-    function tryPlay() {
+    // Попытка запустить воспроизведение
+    function tryStart() {
+      if (!music.paused) return; // уже играет
       seekToStart();
       const p = music.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          // Автоплей заблокирован — запускаем по первому действию пользователя
-          const startOnInteraction = () => {
-            seekToStart();
-            music.play().catch(() => {});
-            document.removeEventListener('click', startOnInteraction);
-            document.removeEventListener('touchstart', startOnInteraction);
-            document.removeEventListener('keydown', startOnInteraction);
-            document.removeEventListener('scroll', startOnInteraction);
-          };
-          document.addEventListener('click', startOnInteraction, { once: true });
-          document.addEventListener('touchstart', startOnInteraction, { once: true });
-          document.addEventListener('keydown', startOnInteraction, { once: true });
-          document.addEventListener('scroll', startOnInteraction, { once: true, passive: true });
+      if (p && typeof p.then === 'function') {
+        p.then(() => { isStarted = true; }).catch(() => {
+          // браузер заблокировал автоплей — ждём действия пользователя
         });
+      } else {
+        isStarted = true;
       }
     }
 
-    // Если метаданные уже загружены — стартуем сразу, иначе по событию
+    // Когда трек закончился — снова с 23-й секунды
+    music.addEventListener('ended', () => {
+      seekToStart();
+      music.play().catch(() => {});
+    });
+
+    // Как только метаданные загрузились — пробуем стартовать
     if (music.readyState >= 1) {
-      tryPlay();
+      tryStart();
     } else {
-      music.addEventListener('loadedmetadata', () => {
-        seekToStart();
-        tryPlay();
-      }, { once: true });
+      music.addEventListener('loadedmetadata', tryStart, { once: true });
+      music.addEventListener('canplay', tryStart, { once: true });
     }
+
+    // Фолбэк: любое действие пользователя запускает музыку
+    const events = ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'];
+    function onInteract() {
+      if (!music.paused) {
+        cleanup();
+        return;
+      }
+      tryStart();
+      // если запустилось — больше слушатели не нужны
+      setTimeout(() => {
+        if (!music.paused) cleanup();
+      }, 400);
+    }
+    function cleanup() {
+      events.forEach(e => document.removeEventListener(e, onInteract));
+    }
+    events.forEach(e => document.addEventListener(e, onInteract, { passive: true }));
+
+    // Если пользователь вернулся на вкладку — пробуем ещё раз
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && music.paused) tryStart();
+    });
+
+    // На всякий случай: при каждом появлении страницы в фокусе
+    window.addEventListener('focus', () => {
+      if (music.paused) tryStart();
+    });
   })();
 </script>
 
