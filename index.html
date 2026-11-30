@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Свадебное приглашение</title>
 
-<!-- Новые шрифты: Tenor Sans (заголовки) и Manrope (текст) -->
+<!-- Шрифты: Tenor Sans (заголовки) и Manrope (текст) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Tenor+Sans&display=swap" rel="stylesheet">
@@ -24,14 +24,12 @@
   body {
     background: var(--bg-dark);
     color: #fff;
-    font-family: 'Manrope', sans-serif; /* Современный текст */
+    font-family: 'Manrope', sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
-  h1, h2, h3 {
-    font-family: 'Tenor Sans', sans-serif; /* Легкие заголовки */
-  }
+  h1, h2, h3 { font-family: 'Tenor Sans', sans-serif; }
 
   /* ================= ГЛАВНЫЙ ЭКРАН ================= */
   .hero {
@@ -57,10 +55,7 @@
     z-index: 1;
   }
 
-  @keyframes bgZoom {
-    from { transform: scale(1.08); }
-    to   { transform: scale(1.18); }
-  }
+  @keyframes bgZoom { from { transform: scale(1.08); } to { transform: scale(1.18); } }
 
   .hero__overlay {
     position: absolute;
@@ -145,40 +140,16 @@
     color: #fff;
   }
 
-  .scroll__text {
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    animation: textPulse 3s ease-in-out infinite;
-  }
-
-  .scroll__arrow {
-    width: 24px;
-    height: 24px;
-    animation: arrowBounce 2.2s ease-in-out infinite;
-  }
+  .scroll__text { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; animation: textPulse 3s ease-in-out infinite; }
+  .scroll__arrow { width: 24px; height: 24px; animation: arrowBounce 2.2s ease-in-out infinite; }
   .scroll__arrow svg { width: 100%; height: 100%; display: block; }
 
   /* ================= ОБЩИЕ БЛОКИ ================= */
-  .block {
-    padding: clamp(60px, 10vh, 100px) 24px;
-  }
+  .block { padding: clamp(60px, 10vh, 100px) 24px; }
+  .block--white { background: #ffffff; color: var(--ink); }
+  .block--dark { background: var(--ink); color: #fff; }
 
-  .block--white {
-    background: #ffffff;
-    color: var(--ink);
-  }
-
-  .block--dark {
-    background: var(--ink);
-    color: #fff;
-  }
-
-  .block__inner {
-    max-width: 600px;
-    margin: 0 auto;
-    text-align: center;
-  }
+  .block__inner { max-width: 600px; margin: 0 auto; text-align: center; }
 
   .block__title {
     font-weight: 400;
@@ -195,7 +166,7 @@
     margin: 0 auto;
   }
 
-  /* ================= ДОРОГИЕ ДРУЗЬЯ ================= */
+  /* ================= ПРИГЛАШЕНИЕ ================= */
   .invite__photo img {
     width: 100%;
     max-width: 400px;
@@ -205,24 +176,9 @@
   }
 
   /* ================= МЕСТО ПРОВЕДЕНИЯ ================= */
-  .venue {
-    background: var(--ink);
-    color: #fff;
-    padding: clamp(50px, 8vh, 80px) 24px;
-    text-align: center;
-  }
-
-  .venue__name {
-    font-weight: 300;
-    font-size: clamp(15px, 1.8vw, 18px);
-    line-height: 1.6;
-    color: rgba(255,255,255,0.9);
-    margin-bottom: 30px;
-    max-width: 440px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
+  .venue { background: var(--ink); color: #fff; padding: clamp(50px, 8vh, 80px) 24px; text-align: center; }
+  .venue__name { font-weight: 300; font-size: clamp(15px, 1.8vw, 18px); line-height: 1.6; color: rgba(255,255,255,0.9); margin-bottom: 30px; max-width: 440px; margin-left: auto; margin-right: auto; }
+  
   .venue__photo {
     width: 100%;
     max-width: 360px;
@@ -231,14 +187,7 @@
     margin: 0 auto 30px;
     box-shadow: 0 18px 40px rgba(0,0,0,0.4);
   }
-
-  .venue__photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top; /* Верхняя часть фото */
-    display: block;
-  }
+  .venue__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
   .venue__btn {
     display: inline-block;
@@ -252,67 +201,55 @@
     letter-spacing: 0.1em;
     transition: all 0.4s ease;
   }
+  .venue__btn:hover { background: #fff; color: var(--ink); }
 
-  .venue__btn:hover {
-    background: #fff;
-    color: var(--ink);
-  }
-
-  /* ================= ТАЙМИНГ ================= */
+  /* ================= ТАЙМИНГ (Современный стиль карточек) ================= */
   .timing__list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    gap: 16px;
     max-width: 400px;
     margin: 0 auto;
   }
 
   .timing__item {
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(39, 59, 88, 0.08);
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    padding: 16px 0;
-    border-bottom: 1px solid rgba(39, 59, 88, 0.1);
     opacity: 0;
-    transform: translateY(10px);
-    transition: all 1s ease;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
   }
   
-  .timing__item.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .timing__item.is-visible { opacity: 1; transform: translateY(0); }
 
   .timing__time {
-    font-weight: 500;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 20px;
     color: var(--ink);
+    font-weight: 500;
   }
 
   .timing__event {
-    font-weight: 300;
+    font-weight: 400;
     color: var(--ink-soft);
+    text-align: right;
   }
 
   /* ================= НАШИ МОМЕНТЫ ================= */
-  .moments {
-    background: var(--ink);
-    color: #fff;
-    padding: clamp(60px, 10vh, 100px) 0;
-  }
-
+  .moments { background: var(--ink); color: #fff; padding: clamp(60px, 10vh, 100px) 0; }
+  
   .moments__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    align-items: start;
+    align-items: center; /* Центрируем по вертикали */
   }
 
-  .moments__photo {
-    width: 100%;
-  }
-
-  .moments__photo img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
+  .moments__photo { width: 100%; }
+  .moments__photo img { width: 100%; height: auto; display: block; }
 
   .moments__content {
     padding: 40px clamp(20px, 5vw, 80px);
@@ -322,52 +259,37 @@
     justify-content: center;
   }
 
-  .moments__text {
-    font-weight: 300;
-    line-height: 1.8;
-    color: rgba(255,255,255,0.9);
-  }
+  .moments__text { font-weight: 300; line-height: 1.8; color: rgba(255,255,255,0.9); }
 
-  /* ================= ДРЕСС-КОД (Светлый) ================= */
+  /* ================= ДРЕСС-КОД ================= */
   .dresscode__photo-wrapper {
     margin-top: 40px;
     display: flex;
     justify-content: center;
   }
-
   .dresscode__photo-wrapper img {
     width: 100%;
     max-width: 500px;
     height: auto;
     display: block;
-    /* Без рамок и теней, как просили */
+  }
+  
+  .dresscode-example-title {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 24px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    color: var(--ink);
   }
 
-  /* ================= ПОЖЕЛАНИЯ (Темный) ================= */
-  .wishes__text {
-    color: rgba(255,255,255,0.9);
-  }
+  /* ================= ПОЖЕЛАНИЯ ================= */
+  .wishes__text { color: rgba(255,255,255,0.9); }
 
-  /* ================= АНКЕТА ГОСТЯ (Светлый) ================= */
-  .rsvp-form {
-    max-width: 400px;
-    margin: 0 auto;
-    text-align: left;
-  }
-
-  .form-group {
-    margin-bottom: 24px;
-  }
-
-  .form-label {
-    display: block;
-    font-size: 13px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    color: var(--ink-soft);
-  }
-
+  /* ================= АНКЕТА ГОСТЯ ================= */
+  .rsvp-form { max-width: 400px; margin: 0 auto; text-align: left; }
+  .form-group { margin-bottom: 24px; }
+  .form-label { display: block; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; color: var(--ink-soft); }
+  
   .form-input, .form-select {
     width: 100%;
     padding: 12px 0;
@@ -380,10 +302,7 @@
     outline: none;
     transition: border-color 0.3s;
   }
-
-  .form-input:focus, .form-select:focus {
-    border-bottom-color: var(--ink);
-  }
+  .form-input:focus, .form-select:focus { border-bottom-color: var(--ink); }
 
   .submit-btn {
     display: block;
@@ -401,32 +320,21 @@
     margin-top: 30px;
     transition: opacity 0.3s;
   }
+  .submit-btn:hover { opacity: 0.9; }
 
-  .submit-btn:hover {
-    opacity: 0.9;
-  }
-
-  /* ================= КОНТАКТЫ (Темный) ================= */
-  .contacts__links {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
+  /* ================= КОНТАКТЫ ================= */
+  .organizer-card {
     margin-top: 30px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: inline-block;
   }
-
-  .contact-link {
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    letter-spacing: 0.1em;
-    border-bottom: 1px solid rgba(255,255,255,0.3);
-    padding-bottom: 4px;
-    transition: border-color 0.3s;
-  }
-
-  .contact-link:hover {
-    border-color: #fff;
-  }
+  .organizer-name { font-family: 'Tenor Sans', sans-serif; font-size: 20px; margin-bottom: 8px; }
+  .organizer-phone { font-size: 16px; letter-spacing: 0.05em; }
+  
+  .contacts-links { display: flex; justify-content: center; gap: 30px; margin-top: 30px; }
+  .contact-link { color: #fff; text-decoration: none; font-size: 14px; letter-spacing: 0.1em; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 4px; }
 
   /* ================= АНИМАЦИИ ================= */
   @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -438,24 +346,17 @@
   @keyframes textPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
   @keyframes arrowBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 
-  .reveal-blur {
-    opacity: 0;
-    filter: blur(10px);
-    transform: translateY(20px);
-    transition: all 1.5s ease;
-  }
+  .reveal-blur { opacity: 0; filter: blur(10px); transform: translateY(20px); transition: all 1.5s ease; }
   .reveal-blur.is-visible { opacity: 1; filter: blur(0); transform: translateY(0); }
-
-  .reveal-photo {
-    opacity: 0;
-    transform: scale(0.98);
-    transition: all 2s ease;
-  }
+  .reveal-photo { opacity: 0; transform: scale(0.98); transition: all 2s ease; }
   .reveal-photo.is-visible { opacity: 1; transform: scale(1); }
 
   @media (max-width: 768px) {
     .moments__grid { grid-template-columns: 1fr; }
-    .moments__content { padding: 30px 24px; text-align: center; }
+    /* На мобильном: Сначала текст (order 1), потом фото (order 2) */
+    .moments__content { order: 1; padding: 30px 24px; text-align: center; }
+    .moments__photo { order: 2; }
+    
     .hero__names { flex-direction: column; gap: 0; }
   }
 </style>
@@ -504,7 +405,6 @@
     <p class="venue__name">
       Загородный клуб «Атлас», Московская область, Одинцовский район, деревня Раздоры, ул. Липовая аллея, 12
     </p>
-    <!-- ФОТО ЗАМЕНЕНО НА Изображение 10.jpeg -->
     <div class="venue__photo reveal-photo">
       <img src="Изображение 10.jpeg" alt="Локация">
     </div>
@@ -528,14 +428,16 @@
 <!-- ================= НАШИ МОМЕНТЫ (Темный) ================= -->
 <section class="moments" id="moments">
   <div class="moments__grid">
-    <div class="moments__photo reveal-photo">
-      <img src="2026-11-30 17.30.39-Photoroom.png" alt="Моменты">
-    </div>
+    <!-- ТЕПЕРЬ ТЕКСТ ИДЕТ ПЕРВЫМ В HTML -->
     <div class="moments__content">
       <h2 class="block__title reveal-blur">Наши моменты</h2>
       <p class="moments__text">
         Мы бережно храним каждое мгновение нашей истории. Спасибо, что вы рядом.
       </p>
+    </div>
+    <!-- ФОТО ВТОРЫМ -->
+    <div class="moments__photo reveal-photo">
+      <img src="2026-11-30 17.30.39-Photoroom.png" alt="Моменты">
     </div>
   </div>
 </section>
@@ -547,9 +449,15 @@
     <p class="block__text">
       Мы будем рады видеть вас в вечерних нарядах светлых и пастельных оттенков. Пожалуйста, воздержитесь от белого цвета — он оставлен для невесты.
     </p>
+    
     <div class="dresscode__photo-wrapper reveal-photo">
-      <!-- ФОТО БЕЗ ПОДЛОЖЕК -->
       <img src="Изображение 9-Photoroom.png" alt="Палитра">
+    </div>
+
+    <!-- ДОБАВЛЕН ЗАГОЛОВОК И ФОТО ПРИМЕРОВ -->
+    <h3 class="dresscode-example-title reveal-blur">Примеры образов</h3>
+    <div class="dresscode__photo-wrapper reveal-photo">
+      <img src="Гламурные пары в вечерних нарядах-Photoroom.png" alt="Примеры стиля">
     </div>
   </div>
 </section>
@@ -607,9 +515,16 @@
   <div class="block__inner">
     <h2 class="block__title reveal-blur">Контакты</h2>
     <p class="block__text" style="color: rgba(255,255,255,0.8);">
-      Если у вас остались вопросы, пожалуйста, свяжитесь с нашим организатором или нами напрямую.
+      Если у вас остались вопросы, пожалуйста, свяжитесь с нашим организатором.
     </p>
-    <div class="contacts__links">
+    
+    <!-- ДОБАВЛЕНО ИМЯ ОРГАНИЗАТОРА -->
+    <div class="organizer-card reveal-blur">
+      <div class="organizer-name">Анна, организатор</div>
+      <div class="organizer-phone">+7 (999) 000-00-00</div>
+    </div>
+
+    <div class="contacts-links">
       <a href="#" class="contact-link">Telegram</a>
       <a href="#" class="contact-link">WhatsApp</a>
     </div>
@@ -617,13 +532,10 @@
 </section>
 
 <script>
-  // Простой скрипт для анимации появления при скролле
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
-        
-        // Для элементов списка тайминга добавляем задержку
         if(entry.target.classList.contains('timing__list')) {
            const items = entry.target.querySelectorAll('.timing__item');
            items.forEach((item, i) => {
