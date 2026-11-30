@@ -255,24 +255,13 @@
     text-align: center;
   }
 
-  .venue__eyebrow {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(12px, 1.3vw, 15px);
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.6);
-    margin-bottom: 10px;
-  }
-
   .venue__title {
     font-family: 'Italiana', serif;
     font-weight: 400;
-    font-size: clamp(30px, 4.6vw, 50px);
+    font-size: clamp(32px, 4.8vw, 52px);
     line-height: 1.1;
     letter-spacing: 0.01em;
-    margin-bottom: 14px;
+    margin-bottom: clamp(16px, 2.2vh, 22px);
     color: #fff;
   }
 
@@ -282,21 +271,28 @@
     font-size: clamp(15px, 1.8vw, 19px);
     line-height: 1.6;
     color: rgba(255,255,255,0.9);
-    margin-bottom: clamp(20px, 2.6vh, 28px);
+    margin-bottom: clamp(22px, 2.8vh, 30px);
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
+  /* Фото локации: верх обрезан наполовину */
   .venue__photo {
-    display: flex;
-    justify-content: center;
-    margin-bottom: clamp(20px, 2.8vh, 28px);
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    margin: 0 auto clamp(22px, 2.8vh, 30px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.4);
   }
 
   .venue__photo img {
     width: 100%;
-    max-width: 340px;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
     display: block;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.4);
   }
 
   .venue__btn {
@@ -351,8 +347,8 @@
     opacity: 0;
     transform: translateY(18px);
     transition:
-      opacity 1.4s ease,
-      transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 1.6s ease,
+      transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
   }
 
@@ -384,22 +380,73 @@
     text-align: left;
   }
 
-  /* ================= НАШИ МОМЕНТЫ ================= */
-  .moments .block__text {
-    margin-bottom: clamp(32px, 5vh, 52px);
+  /* ================= НАШИ МОМЕНТЫ (синий блок, фото от левого края) ================= */
+  .moments {
+    background: var(--ink);
+    color: #fff;
+    padding: clamp(60px, 10vh, 110px) 0;
+    position: relative;
+    overflow: hidden;
   }
 
+  .moments::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 100%, rgba(255,255,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .moments__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 0;
+    min-height: clamp(360px, 55vh, 540px);
+  }
+
+  /* Фото прижато к самому левому краю — без отступов */
   .moments__photo {
-    display: flex;
-    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
   }
 
   .moments__photo img {
     width: 100%;
-    max-width: 560px;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     display: block;
-    box-shadow: 0 20px 50px rgba(39, 59, 88, 0.14);
+  }
+
+  .moments__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(40px, 7vh, 90px) clamp(24px, 5vw, 80px);
+    text-align: left;
+  }
+
+  .moments__title {
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    font-size: clamp(34px, 5.5vw, 62px);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    color: #fff;
+    margin-bottom: clamp(20px, 3vh, 32px);
+  }
+
+  .moments__text {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(17px, 1.9vw, 21px);
+    line-height: 1.8;
+    color: rgba(255,255,255,0.88);
+    max-width: 460px;
   }
 
   /* ================= АНИМАЦИИ (очень медленные, плавные) ================= */
@@ -471,7 +518,7 @@
   /* Фото — мягкое всплытие с масштабом */
   .reveal-photo {
     opacity: 0;
-    transform: translateY(40px) scale(0.95);
+    transform: translateY(40px) scale(0.96);
     transition:
       opacity 2.4s cubic-bezier(0.22, 1, 0.36, 1),
       transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -497,11 +544,33 @@
   }
 
   /* ================= МОБИЛЬНАЯ АДАПТАЦИЯ ================= */
+  @media (max-width: 768px) {
+    .moments__grid {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .moments__photo {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+    }
+
+    .moments__content {
+      text-align: center;
+      padding: clamp(36px, 5vh, 56px) 24px 0;
+      align-items: center;
+    }
+
+    .moments__text {
+      margin: 0 auto;
+    }
+  }
+
   @media (max-width: 480px) {
     .hero__names { flex-direction: column; gap: 0; }
     .hero__sep { padding: 0; line-height: 1; }
 
-    .venue__photo img { max-width: 280px; }
+    .venue__photo { max-width: 300px; }
 
     .timing__item {
       flex-direction: column;
@@ -567,7 +636,6 @@
 <section class="venue" id="venue">
   <div class="venue__inner">
 
-    <p class="venue__eyebrow reveal-fade">Локация</p>
     <h2 class="venue__title reveal-blur">Место проведения</h2>
     <p class="venue__name reveal-words">
       Загородный клуб «Атлас», Московская область, Одинцовский район, деревня Раздоры, ул. Липовая аллея, 12
@@ -619,18 +687,19 @@
   </div>
 </section>
 
-<!-- ================= НАШИ МОМЕНТЫ ================= -->
-<section class="block block--white moments" id="moments">
-  <div class="block__inner">
-
-    <h2 class="block__title reveal-blur">Наши моменты</h2>
-
-    <p class="block__text reveal-words">
-      Мы бережно храним каждое мгновение нашей истории — смех, дорогу и тепло ваших глаз. Спасибо, что вы рядом и разделяете с нами самое важное.
-    </p>
+<!-- ================= НАШИ МОМЕНТЫ (синий, фото от левого края) ================= -->
+<section class="moments" id="moments">
+  <div class="moments__grid">
 
     <div class="moments__photo reveal-photo">
       <img src="2026-11-30 17.30.39-Photoroom.png" alt="Наши моменты">
+    </div>
+
+    <div class="moments__content">
+      <h2 class="moments__title reveal-blur">Наши моменты</h2>
+      <p class="moments__text reveal-words">
+        Мы бережно храним каждое мгновение нашей истории — смех, дорогу и тепло ваших глаз. Спасибо, что вы рядом и разделяете с нами самое важное.
+      </p>
     </div>
 
   </div>
@@ -638,22 +707,20 @@
 
 <script>
   /* ============================================================
-     Разбиваем тексты с классом .reveal-words на слова,
-     чтобы анимировать их по отдельности — текст переносится
-     естественно, без «сирот» из одного слова в строке.
+     Разбиваем тексты .reveal-words на отдельные слова
+     — перенос строк остаётся естественным, «сирот» нет.
      ============================================================ */
   document.querySelectorAll('.reveal-words').forEach((el) => {
     const raw = el.textContent.trim().replace(/\s+/g, ' ');
+    const parts = raw.split(' ');
     el.textContent = '';
 
-    raw.split(' ').forEach((word, i) => {
+    parts.forEach((word, i) => {
       const span = document.createElement('span');
       span.className = 'word';
       span.textContent = word;
       el.appendChild(span);
-
-      // пробел между словами (кроме последнего)
-      if (i < raw.split(' ').length - 1) {
+      if (i < parts.length - 1) {
         el.appendChild(document.createTextNode(' '));
       }
     });
@@ -671,7 +738,6 @@
 
       const words = el.querySelectorAll('.word');
       words.forEach((word, i) => {
-        // мягкий каскад: 70 мс между словами — медленно и плавно
         word.style.transitionDelay = `${i * 0.07}s`;
       });
 
@@ -707,7 +773,6 @@
 
         const items = entry.target.querySelectorAll('.timing__item');
         items.forEach((item, i) => {
-          // плавный каскад по 200 мс между строками
           setTimeout(() => item.classList.add('is-visible'), i * 200);
         });
 
