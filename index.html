@@ -12,7 +12,7 @@
 <style>
   :root {
     --ink: #273b58;       /* основной синий цвет текста */
-    --ink-soft: #45597a;  /* чуть светлее для тела текста */
+    --ink-soft: #45597a;  /* чуть светлее */
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -211,7 +211,6 @@
     margin: 0 auto;
   }
 
-  /* ================= ФОТО-КАЛЕНДАРЬ ================= */
   .invite__photo {
     margin-top: clamp(32px, 5.5vh, 56px);
     display: flex;
@@ -224,6 +223,106 @@
     height: auto;
     display: block;
     filter: drop-shadow(0 12px 30px rgba(39,59,88,0.12));
+  }
+
+  /* ================= СИНИЙ БЛОК: МЕСТО ПРОВЕДЕНИЯ ================= */
+  .venue {
+    position: relative;
+    padding: clamp(64px, 12vh, 140px) 24px clamp(70px, 12vh, 140px);
+    background: var(--ink);
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .venue::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .venue__inner {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .venue__eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(13px, 1.4vw, 17px);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: clamp(14px, 2vh, 22px);
+  }
+
+  .venue__title {
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 6vw, 68px);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    margin-bottom: clamp(20px, 3vh, 30px);
+    color: #fff;
+  }
+
+  .venue__name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(18px, 2.2vw, 24px);
+    line-height: 1.7;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: clamp(28px, 4vh, 42px);
+  }
+
+  .venue__photo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: clamp(28px, 4vh, 42px);
+  }
+
+  .venue__photo img {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+
+  .venue__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: clamp(14px, 1.8vh, 18px) clamp(28px, 3vw, 40px);
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 100px;
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(14px, 1.5vw, 18px);
+    letter-spacing: 0.15em;
+    transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+  }
+
+  .venue__btn:hover {
+    background: #fff;
+    color: var(--ink);
+    border-color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .venue__btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
   }
 
   /* ================= АНИМАЦИИ ================= */
@@ -260,7 +359,6 @@
     50%      { transform: translateY(10px); }
   }
 
-  /* ================= АНИМАЦИИ ВТОРОГО БЛОКА ================= */
   /* Базовое появление при скролле */
   .reveal {
     opacity: 0;
@@ -274,11 +372,7 @@
     opacity: 1;
     transform: translateY(0);
   }
-  .reveal.d1 { transition-delay: 0.15s; }
-  .reveal.d2 { transition-delay: 0.35s; }
-  .reveal.d3 { transition-delay: 0.55s; }
 
-  /* Заголовок — «проявление» с лёгким размытием */
   .reveal-blur {
     opacity: 0;
     filter: blur(12px);
@@ -295,7 +389,6 @@
     transform: translateY(0);
   }
 
-  /* Плавное проявление строк текста — «маска» снизу вверх */
   .reveal-mask {
     display: block;
     overflow: hidden;
@@ -314,7 +407,6 @@
     opacity: 1;
   }
 
-  /* Фото — «всплытие» с лёгким масштабом */
   .reveal-photo {
     opacity: 0;
     transform: translateY(50px) scale(0.92);
@@ -374,24 +466,12 @@
     <h2 class="invite__title reveal-blur">Дорогие друзья</h2>
 
     <p class="invite__text">
-      <span class="reveal-mask">
-        <span>В этот день мы станем семьёй — и будем счастливы</span>
-      </span>
-      <span class="reveal-mask">
-        <span>разделить эту радость с вами. Приглашаем вас</span>
-      </span>
-      <span class="reveal-mask">
-        <span>на нашу свадьбу 8 февраля 2027 года, чтобы</span>
-      </span>
-      <span class="reveal-mask">
-        <span>вместе встретить начало нашей новой истории.</span>
-      </span>
-      <span class="reveal-mask">
-        <span>Ваше присутствие сделает этот день ещё</span>
-      </span>
-      <span class="reveal-mask">
-        <span>теплее и ярче.</span>
-      </span>
+      <span class="reveal-mask"><span>В этот день мы станем семьёй — и будем счастливы</span></span>
+      <span class="reveal-mask"><span>разделить эту радость с вами. Приглашаем вас</span></span>
+      <span class="reveal-mask"><span>на нашу свадьбу 8 февраля 2027 года, чтобы</span></span>
+      <span class="reveal-mask"><span>вместе встретить начало нашей новой истории.</span></span>
+      <span class="reveal-mask"><span>Ваше присутствие сделает этот день ещё</span></span>
+      <span class="reveal-mask"><span>теплее и ярче.</span></span>
     </p>
 
     <div class="invite__photo reveal-photo">
@@ -402,10 +482,39 @@
   </div>
 </section>
 
+<!-- ================= МЕСТО ПРОВЕДЕНИЯ ================= -->
+<section class="venue" id="venue">
+  <div class="venue__inner">
+
+    <p class="venue__eyebrow reveal">Локация</p>
+    <h2 class="venue__title reveal">Место проведения</h2>
+    <p class="venue__name reveal">
+      Загородный клуб «Атлас»<br>
+      Московская область, Одинцовский район,<br>
+      деревня Раздоры, ул. Липовая аллея, 12
+    </p>
+
+    <div class="venue__photo reveal-photo">
+      <img src="Изображение 4.jpeg" alt="Место проведения свадьбы">
+    </div>
+
+    <a href="https://yandex.ru/maps/?text=Московская%20область%2C%20Одинцовский%20район%2C%20деревня%20Раздоры%2C%20улица%20Липовая%20аллея%2C%2012"
+       class="venue__btn reveal"
+       target="_blank"
+       rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      Показать на карте
+    </a>
+
+  </div>
+</section>
+
 <script>
-  /* ========== Наблюдатель для всех анимаций второго блока ========== */
   const animatedEls = document.querySelectorAll(
-    '.reveal-blur, .reveal-mask, .reveal-photo'
+    '.reveal, .reveal-blur, .reveal-mask, .reveal-photo'
   );
 
   const io = new IntersectionObserver((entries) => {
@@ -414,26 +523,27 @@
 
       const el = entry.target;
 
-      // Заголовок — сразу
       if (el.classList.contains('reveal-blur')) {
         el.classList.add('is-visible');
       }
 
-      // Строки текста — с каскадной задержкой
       if (el.classList.contains('reveal-mask')) {
         const lines = document.querySelectorAll('.reveal-mask');
         let index = Array.from(lines).indexOf(el);
         setTimeout(() => el.classList.add('is-visible'), index * 90);
       }
 
-      // Фото — с небольшой паузой после текста
       if (el.classList.contains('reveal-photo')) {
         setTimeout(() => el.classList.add('is-visible'), 300);
       }
 
+      if (el.classList.contains('reveal')) {
+        el.classList.add('is-visible');
+      }
+
       io.unobserve(el);
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0.2 });
 
   animatedEls.forEach((el) => io.observe(el));
 </script>
