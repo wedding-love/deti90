@@ -5,33 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Свадебное приглашение</title>
 
-<!-- Необычные шрифты: Italiana (элегантный, тонкий, с характером) + Cormorant Garamond -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
 
 <style>
+  :root {
+    --blue: #6ea8ff;
+    --blue-soft: #8ab6ff;
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html, body {
+  html {
+    scroll-behavior: smooth;
     height: 100%;
-    overflow: hidden;
-    background: #000;
+  }
+
+  body {
+    background: #0a0a0f;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
   }
 
   /* ================= ГЛАВНЫЙ ЭКРАН ================= */
   .hero {
     position: relative;
-    width: 100vw;
-    height: 100vh;
-    height: 100svh;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
   }
 
-  /* Фон-изображение */
   .hero__bg {
     position: absolute;
     inset: 0;
@@ -49,7 +57,6 @@
     to   { transform: scale(1.18); }
   }
 
-  /* Затемнение для читаемости текста */
   .hero__overlay {
     position: absolute;
     inset: 0;
@@ -57,12 +64,11 @@
       to bottom,
       rgba(0,0,0,0.45) 0%,
       rgba(0,0,0,0.25) 45%,
-      rgba(0,0,0,0.55) 100%
+      rgba(0,0,0,0.6) 100%
     );
     z-index: 2;
   }
 
-  /* ================= КОНТЕНТ ================= */
   .hero__content {
     position: relative;
     z-index: 3;
@@ -73,7 +79,6 @@
     max-width: 1000px;
   }
 
-  /* Маленькая надпись сверху */
   .hero__eyebrow {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
@@ -81,13 +86,11 @@
     font-size: clamp(14px, 1.6vw, 20px);
     letter-spacing: 0.5em;
     text-transform: uppercase;
-    color: #fff;
     opacity: 0;
     animation: fadeUp 1.4s ease-out 0.3s forwards;
     margin-bottom: clamp(16px, 2.5vh, 30px);
   }
 
-  /* Имена пары */
   .hero__names {
     font-family: 'Italiana', serif;
     font-weight: 400;
@@ -98,14 +101,11 @@
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: clamp(8px, 2vw, 30px);
+    gap: clamp(8px, 2vw, 26px);
     text-shadow: 0 4px 30px rgba(0,0,0,0.35);
   }
 
-  .hero__names span {
-    display: inline-block;
-    opacity: 0;
-  }
+  .hero__names span { display: inline-block; opacity: 0; }
 
   .name-left {
     animation: slideFromLeft 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
@@ -114,19 +114,19 @@
     animation: slideFromRight 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
   }
 
-  /* Амперсанд */
-  .hero__amp {
+  /* Разделитель "и" вместо амперсанда */
+  .hero__sep {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     font-weight: 300;
-    font-size: clamp(36px, 6vw, 90px);
+    font-size: clamp(30px, 4.5vw, 64px);
     color: #fff;
     opacity: 0;
-    animation: ampFade 1.6s ease-out 1.4s forwards;
-    padding: 0 clamp(4px, 1vw, 16px);
+    padding: 0 clamp(4px, 1vw, 14px);
+    animation: sepFade 1.6s ease-out 1.4s forwards;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
   }
 
-  /* Линия-декор под именами */
   .hero__divider {
     width: 0;
     height: 1px;
@@ -136,7 +136,6 @@
     box-shadow: 0 0 12px rgba(255,255,255,0.5);
   }
 
-  /* Дата */
   .hero__date {
     font-family: 'Cormorant Garamond', serif;
     font-weight: 300;
@@ -172,7 +171,6 @@
     letter-spacing: 0.35em;
     text-transform: uppercase;
     font-size: clamp(11px, 1.1vw, 14px);
-    color: #fff;
     white-space: nowrap;
     animation: textPulse 2.4s ease-in-out infinite;
   }
@@ -184,10 +182,141 @@
     filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
   }
 
-  .scroll__arrow svg {
-    width: 100%;
-    height: 100%;
-    display: block;
+  .scroll__arrow svg { width: 100%; height: 100%; display: block; }
+
+  /* ================= БЛОК ПРИГЛАШЕНИЯ ================= */
+  .invite {
+    position: relative;
+    padding: clamp(60px, 12vh, 140px) 24px clamp(70px, 12vh, 140px);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(110,168,255,0.08) 0%, transparent 55%),
+      #0a0a0f;
+    overflow: hidden;
+  }
+
+  .invite::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.18), transparent);
+  }
+
+  .invite__inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .invite__eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(13px, 1.4vw, 17px);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: clamp(14px, 2vh, 22px);
+  }
+
+  .invite__title {
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 6vw, 68px);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    margin-bottom: clamp(24px, 4vh, 38px);
+  }
+
+  .invite__text {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.75;
+    color: rgba(255,255,255,0.85);
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .invite__text em {
+    font-style: italic;
+    color: var(--blue-soft);
+  }
+
+  /* ================= КАЛЕНДАРЬ ================= */
+  .cal {
+    margin-top: clamp(36px, 6vh, 64px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cal__caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(12px, 1.3vw, 15px);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 14px;
+  }
+
+  .cal__month {
+    font-family: 'Italiana', serif;
+    font-size: clamp(20px, 2.4vw, 30px);
+    letter-spacing: 0.1em;
+    margin-bottom: clamp(16px, 2.4vh, 24px);
+  }
+
+  .cal__weekdays,
+  .cal__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: clamp(4px, 0.8vw, 8px);
+    width: min(100%, 420px);
+  }
+
+  .cal__weekdays span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(11px, 1.2vw, 14px);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding-bottom: 8px;
+  }
+
+  .cal__day {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(15px, 1.7vw, 20px);
+    color: rgba(255,255,255,0.85);
+    border-radius: 10px;
+  }
+
+  /* Выделенная дата — синяя пульсирующая обводка */
+  .cal__day--special {
+    color: var(--blue-soft);
+    font-weight: 500;
+    animation: dayPulse 2.4s ease-in-out infinite;
+  }
+
+  .cal__day--special::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--blue);
+    border-radius: 10px;
+    animation: borderPulse 2.4s ease-in-out infinite;
+    pointer-events: none;
   }
 
   /* ================= АНИМАЦИИ ================= */
@@ -195,57 +324,74 @@
     from { opacity: 0; transform: translateY(20px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-
   @keyframes fadeIn {
     from { opacity: 0; }
     to   { opacity: 1; }
   }
-
   @keyframes slideFromLeft {
     from { opacity: 0; transform: translateX(-80px); letter-spacing: 0.3em; }
     to   { opacity: 1; transform: translateX(0); letter-spacing: 0.02em; }
   }
-
   @keyframes slideFromRight {
     from { opacity: 0; transform: translateX(80px); letter-spacing: 0.3em; }
     to   { opacity: 1; transform: translateX(0); letter-spacing: 0.02em; }
   }
-
-  @keyframes ampFade {
-    0%   { opacity: 0; transform: scale(0.6) rotate(-15deg); }
-    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  @keyframes sepFade {
+    0%   { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 0.95; transform: scale(1); }
   }
-
   @keyframes lineGrow {
     from { width: 0; opacity: 0; }
     to   { width: clamp(80px, 15vw, 160px); opacity: 1; }
   }
-
   @keyframes textPulse {
     0%, 100% { opacity: 0.65; }
     50%      { opacity: 1; }
   }
-
   @keyframes arrowBounce {
     0%, 100% { transform: translateY(0); }
     50%      { transform: translateY(10px); }
   }
+  @keyframes dayPulse {
+    0%, 100% { color: rgba(138,182,255,0.75); }
+    50%      { color: #a9c8ff; }
+  }
+  @keyframes borderPulse {
+    0%, 100% {
+      border-color: rgba(110,168,255,0.45);
+      box-shadow: 0 0 0 0 rgba(110,168,255,0);
+    }
+    50% {
+      border-color: rgba(110,168,255,1);
+      box-shadow: 0 0 18px 2px rgba(110,168,255,0.45);
+    }
+  }
 
-  /* Мобильная адаптация */
+  /* Появление блока приглашения при скролле */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal.d1 { transition-delay: 0.1s; }
+  .reveal.d2 { transition-delay: 0.25s; }
+  .reveal.d3 { transition-delay: 0.4s; }
+
+  /* ================= МОБИЛЬНАЯ АДАПТАЦИЯ ================= */
   @media (max-width: 480px) {
-    .hero__names {
-      flex-direction: column;
-      gap: 0;
-    }
-    .hero__amp {
-      line-height: 1;
-      padding: 0;
-    }
+    .hero__names { flex-direction: column; gap: 0; }
+    .hero__sep { padding: 0; line-height: 1; }
+    .cal__weekdays span { letter-spacing: 0.02em; }
   }
 </style>
 </head>
 <body>
 
+<!-- ================= ГЛАВНЫЙ ЭКРАН ================= -->
 <section class="hero">
   <div class="hero__bg"></div>
   <div class="hero__overlay"></div>
@@ -255,13 +401,13 @@
 
     <h1 class="hero__names">
       <span class="name-left">Александра</span>
-      <span class="hero__amp">&amp;</span>
+      <span class="hero__sep">и</span>
       <span class="name-right">Дмитрий</span>
     </h1>
 
     <div class="hero__divider"></div>
 
-    <p class="hero__date">12 · 09 · 2026</p>
+    <p class="hero__date">08 · 02 · 2027</p>
   </div>
 
   <a href="#invitation" class="scroll" aria-label="Листайте вниз">
@@ -274,6 +420,77 @@
     </span>
   </a>
 </section>
+
+<!-- ================= ПРИГЛАШЕНИЕ ================= -->
+<section class="invite" id="invitation">
+  <div class="invite__inner">
+    <p class="invite__eyebrow reveal d1">Приглашение</p>
+    <h2 class="invite__title reveal d1">Дорогие друзья</h2>
+    <p class="invite__text reveal d2">
+      В этот день мы станем семьёй — и будем счастливы разделить эту радость с вами.
+      Приглашаем вас на нашу свадьбу <em>8 февраля 2027 года</em>, чтобы вместе встретить
+      начало нашей новой истории. Ваше присутствие сделает этот день ещё теплее и ярче.
+    </p>
+
+    <div class="cal reveal d3">
+      <p class="cal__caption">Сохраните эту дату</p>
+      <p class="cal__month">Февраль 2027</p>
+
+      <div class="cal__weekdays">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+      </div>
+
+      <div class="cal__grid">
+        <span class="cal__day">1</span>
+        <span class="cal__day">2</span>
+        <span class="cal__day">3</span>
+        <span class="cal__day">4</span>
+        <span class="cal__day">5</span>
+        <span class="cal__day">6</span>
+        <span class="cal__day">7</span>
+
+        <span class="cal__day cal__day--special">8</span>
+        <span class="cal__day">9</span>
+        <span class="cal__day">10</span>
+        <span class="cal__day">11</span>
+        <span class="cal__day">12</span>
+        <span class="cal__day">13</span>
+        <span class="cal__day">14</span>
+
+        <span class="cal__day">15</span>
+        <span class="cal__day">16</span>
+        <span class="cal__day">17</span>
+        <span class="cal__day">18</span>
+        <span class="cal__day">19</span>
+        <span class="cal__day">20</span>
+        <span class="cal__day">21</span>
+
+        <span class="cal__day">22</span>
+        <span class="cal__day">23</span>
+        <span class="cal__day">24</span>
+        <span class="cal__day">25</span>
+        <span class="cal__day">26</span>
+        <span class="cal__day">27</span>
+        <span class="cal__day">28</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Плавное появление блока приглашения при скролле
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  revealEls.forEach(el => io.observe(el));
+</script>
 
 </body>
 </html>
