@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Свадебное приглашение</title>
 
+<!-- Новые шрифты: Tenor Sans (заголовки) и Manrope (текст) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Tenor+Sans&display=swap" rel="stylesheet">
 
 <style>
   :root {
     --ink: #273b58;
     --ink-soft: #45597a;
+    --bg-dark: #0a0a0f;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -20,10 +22,15 @@
   html { scroll-behavior: smooth; height: 100%; }
 
   body {
-    background: #0a0a0f;
+    background: var(--bg-dark);
     color: #fff;
+    font-family: 'Manrope', sans-serif; /* Современный текст */
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Tenor Sans', sans-serif; /* Легкие заголовки */
   }
 
   /* ================= ГЛАВНЫЙ ЭКРАН ================= */
@@ -58,12 +65,7 @@
   .hero__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgba(0,0,0,0.45) 0%,
-      rgba(0,0,0,0.25) 45%,
-      rgba(0,0,0,0.6) 100%
-    );
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
     z-index: 2;
   }
 
@@ -78,78 +80,64 @@
   }
 
   .hero__eyebrow {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
     font-weight: 300;
-    font-size: clamp(14px, 1.6vw, 20px);
-    letter-spacing: 0.5em;
+    font-size: clamp(14px, 1.6vw, 18px);
+    letter-spacing: 0.4em;
     text-transform: uppercase;
     opacity: 0;
     animation: fadeUp 1.8s ease-out 0.3s forwards;
-    margin-bottom: clamp(16px, 2.5vh, 30px);
+    margin-bottom: 20px;
   }
 
   .hero__names {
-    font-family: 'Italiana', serif;
     font-weight: 400;
-    font-size: clamp(56px, 11vw, 160px);
-    line-height: 1;
-    letter-spacing: 0.02em;
+    font-size: clamp(48px, 10vw, 120px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: clamp(8px, 2vw, 26px);
-    text-shadow: 0 4px 30px rgba(0,0,0,0.35);
+    gap: clamp(10px, 2vw, 30px);
   }
 
   .hero__names span { display: inline-block; opacity: 0; }
-
   .name-left  { animation: slideFromLeft  2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards; }
   .name-right { animation: slideFromRight 2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards; }
 
   .hero__sep {
-    font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-weight: 300;
-    font-size: clamp(30px, 4.5vw, 64px);
-    color: #fff;
+    font-size: clamp(24px, 4vw, 40px);
     opacity: 0;
-    padding: 0 clamp(4px, 1vw, 14px);
     animation: sepFade 2s ease-out 1.5s forwards;
-    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
   }
 
   .hero__divider {
     width: 0;
     height: 1px;
-    background: #fff;
-    margin: clamp(20px, 3.5vh, 40px) auto;
+    background: rgba(255,255,255,0.6);
+    margin: 30px auto;
     animation: lineGrow 2s ease-out 1.8s forwards;
-    box-shadow: 0 0 12px rgba(255,255,255,0.5);
   }
 
   .hero__date {
-    font-family: 'Cormorant Garamond', serif;
     font-weight: 300;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    font-size: clamp(14px, 1.8vw, 22px);
+    letter-spacing: 0.3em;
+    font-size: clamp(14px, 1.8vw, 18px);
     opacity: 0;
     animation: fadeUp 1.8s ease-out 2.2s forwards;
   }
 
-  /* ================= СТРЕЛКА ВНИЗ ================= */
   .scroll {
     position: absolute;
-    bottom: clamp(24px, 4vh, 50px);
+    bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 4;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     opacity: 0;
     animation: fadeIn 1.8s ease-out 3s forwards;
     cursor: pointer;
@@ -158,28 +146,22 @@
   }
 
   .scroll__text {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-weight: 300;
-    letter-spacing: 0.35em;
+    font-size: 12px;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    font-size: clamp(11px, 1.1vw, 14px);
-    white-space: nowrap;
     animation: textPulse 3s ease-in-out infinite;
   }
 
   .scroll__arrow {
-    width: clamp(28px, 3vw, 38px);
-    height: clamp(28px, 3vw, 38px);
+    width: 24px;
+    height: 24px;
     animation: arrowBounce 2.2s ease-in-out infinite;
-    filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
   }
-
   .scroll__arrow svg { width: 100%; height: 100%; display: block; }
 
   /* ================= ОБЩИЕ БЛОКИ ================= */
   .block {
-    padding: clamp(70px, 12vh, 130px) 24px;
+    padding: clamp(60px, 10vh, 100px) 24px;
   }
 
   .block--white {
@@ -187,103 +169,66 @@
     color: var(--ink);
   }
 
+  .block--dark {
+    background: var(--ink);
+    color: #fff;
+  }
+
   .block__inner {
-    max-width: 660px;
+    max-width: 600px;
     margin: 0 auto;
     text-align: center;
   }
 
   .block__title {
-    font-family: 'Italiana', serif;
     font-weight: 400;
-    font-size: clamp(34px, 5.5vw, 62px);
-    line-height: 1.15;
-    letter-spacing: 0.01em;
-    margin-bottom: clamp(24px, 3.6vh, 38px);
-    color: var(--ink);
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 30px;
   }
 
   .block__text {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-size: clamp(17px, 2vw, 22px);
-    line-height: 1.8;
-    color: var(--ink);
-    max-width: 580px;
+    font-weight: 300;
+    font-size: clamp(16px, 1.8vw, 18px);
+    line-height: 1.7;
+    max-width: 540px;
     margin: 0 auto;
   }
 
   /* ================= ДОРОГИЕ ДРУЗЬЯ ================= */
-  .invite .block__text {
-    margin-bottom: clamp(32px, 5vh, 52px);
-  }
-
-  .invite__photo {
-    display: flex;
-    justify-content: center;
-  }
-
   .invite__photo img {
     width: 100%;
-    max-width: 440px;
+    max-width: 400px;
     height: auto;
     display: block;
-    filter: drop-shadow(0 12px 30px rgba(39,59,88,0.12));
+    margin: 40px auto 0;
   }
 
   /* ================= МЕСТО ПРОВЕДЕНИЯ ================= */
   .venue {
     background: var(--ink);
     color: #fff;
-    padding: clamp(56px, 8vh, 90px) 24px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .venue::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.07) 0%, transparent 60%);
-    pointer-events: none;
-  }
-
-  .venue__inner {
-    position: relative;
-    max-width: 560px;
-    margin: 0 auto;
+    padding: clamp(50px, 8vh, 80px) 24px;
     text-align: center;
   }
 
-  .venue__title {
-    font-family: 'Italiana', serif;
-    font-weight: 400;
-    font-size: clamp(32px, 4.8vw, 52px);
-    line-height: 1.1;
-    letter-spacing: 0.01em;
-    margin-bottom: clamp(16px, 2.2vh, 22px);
-    color: #fff;
-  }
-
   .venue__name {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-size: clamp(15px, 1.8vw, 19px);
+    font-weight: 300;
+    font-size: clamp(15px, 1.8vw, 18px);
     line-height: 1.6;
     color: rgba(255,255,255,0.9);
-    margin-bottom: clamp(22px, 2.8vh, 30px);
+    margin-bottom: 30px;
     max-width: 440px;
     margin-left: auto;
     margin-right: auto;
   }
 
-  /* Фото локации: ИЗМЕНЕНО - показывает верхнюю часть */
   .venue__photo {
     width: 100%;
     max-width: 360px;
     aspect-ratio: 2 / 1;
     overflow: hidden;
-    margin: 0 auto clamp(22px, 2.8vh, 30px);
+    margin: 0 auto 30px;
     box-shadow: 0 18px 40px rgba(0,0,0,0.4);
   }
 
@@ -291,325 +236,227 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top; /* Показываем верх фото */
+    object-position: center top; /* Верхняя часть фото */
     display: block;
   }
 
   .venue__btn {
     display: inline-block;
-    padding: 13px 36px;
+    padding: 12px 32px;
     background: transparent;
     color: #fff;
-    border: 1px solid rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.4);
     border-radius: 100px;
     text-decoration: none;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: clamp(14px, 1.4vw, 17px);
-    letter-spacing: 0.18em;
-    transition: background 0.6s ease, color 0.6s ease, border-color 0.6s ease, transform 0.6s ease;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    transition: all 0.4s ease;
   }
 
   .venue__btn:hover {
     background: #fff;
     color: var(--ink);
-    border-color: #fff;
-    transform: translateY(-2px);
   }
 
-  /* ================= ТАЙМИНГ ДНЯ ================= */
-  .timing {
-    padding: clamp(60px, 9vh, 100px) 24px;
-  }
-
-  .timing__inner {
-    max-width: 460px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .timing .block__title {
-    margin-bottom: clamp(28px, 4vh, 42px);
-  }
-
+  /* ================= ТАЙМИНГ ================= */
   .timing__list {
     display: flex;
     flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
   }
 
   .timing__item {
     display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: clamp(14px, 2.2vw, 26px);
-    padding: clamp(12px, 1.8vh, 16px) 0;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(39, 59, 88, 0.1);
     opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity 1.6s ease,
-      transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
+    transform: translateY(10px);
+    transition: all 1s ease;
   }
-
+  
   .timing__item.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  .timing__item + .timing__item {
-    border-top: 1px solid rgba(39, 59, 88, 0.1);
-  }
-
   .timing__time {
-    font-family: 'Italiana', serif;
-    font-size: clamp(22px, 2.6vw, 32px);
-    letter-spacing: 0.06em;
+    font-weight: 500;
     color: var(--ink);
-    flex-shrink: 0;
-    min-width: 84px;
-    text-align: right;
   }
 
   .timing__event {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(15px, 1.6vw, 18px);
-    letter-spacing: 0.08em;
+    font-weight: 300;
     color: var(--ink-soft);
-    text-align: left;
   }
 
   /* ================= НАШИ МОМЕНТЫ ================= */
   .moments {
     background: var(--ink);
     color: #fff;
-    padding: clamp(60px, 10vh, 110px) 0;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .moments::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 70% 100%, rgba(255,255,255,0.06) 0%, transparent 60%);
-    pointer-events: none;
+    padding: clamp(60px, 10vh, 100px) 0;
   }
 
   .moments__grid {
-    position: relative;
     display: grid;
-    /* Текст слева, фото справа? Нет, вы просили фото к левому краю. 
-       Но так как текст идет первым в HTML, то:
-       Col 1 = Текст, Col 2 = Фото.
-       Если нужно фото слева, меняем порядок в HTML.
-       В данном коде я поменял HTML: Сначала Текст, потом Фото.
-       Чтобы фото было СЛЕВА, нужно: Col 1 = Фото, Col 2 = Текст.
-       
-       Исправляю логику под ваш запрос: "текст а потом идет фото но фото идет к левому краю".
-       Это звучит противоречиво. Обычно "к левому краю" значит первая колонка.
-       Но если текст идет первым, он занимает первую колонку.
-       
-       Давайте сделаем так: 
-       На десктопе: [ФОТО] [ТЕКСТ] -> Фото слева.
-       Но вы написали "идет сразу текст а потом идет фото".
-       
-       Возможно, вы имеете в виду визуальный порядок на мобильном?
-       Или вы хотите: [ТЕКСТ] [ФОТО], но фото прижато к левому краю СВОЕГО блока?
-       
-       Исходя из фразы "фото идет к левому краю", я оставлю структуру:
-       Левая колонка: Фото. Правая колонка: Текст.
-       НО в HTML поставлю Фото первым.
-       
-       ПОДОЖДИТЕ. Вы написали: "в блоке наши моменты идет сразу текст а потом идет фото".
-       Значит визуально сверху вниз или слева направо?
-       Если это Desktop Grid:
-       Вариант А: [Текст] [Фото] -> Фото справа.
-       Вариант Б: [Фото] [Текст] -> Фото слева.
-       
-       Вы сказали: "фото идет к левому краю". Значит Вариант Б.
-       Но также сказали: "идет сразу текст а потом идет фото". Это про порядок чтения?
-       
-       Давайте сделаем классическую раскладку, где Фото СЛЕВА (как в исходнике), 
-       но уберем обрезку сверху/снизу.
-    */
     grid-template-columns: 1fr 1fr;
-    align-items: start; /* Важно: чтобы фото не растягивалось на высоту текста */
-    gap: 0;
+    align-items: start;
   }
 
-  /* Фото прижато к самому левому краю экрана */
   .moments__photo {
-    position: relative;
-    overflow: hidden;
-    margin: 0;
-    padding: 0;
     width: 100%;
-    /* Убрали min-height и stretch, теперь высота по контенту или авто */
   }
 
   .moments__photo img {
     width: 100%;
-    height: auto; /* Автоматическая высота, чтобы не обрезать верх/низ */
+    height: auto;
     display: block;
-    object-fit: contain; /* Показываем целиком */
   }
 
   .moments__content {
+    padding: 40px clamp(20px, 5vw, 80px);
+    text-align: left;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(40px, 7vh, 90px) clamp(24px, 5vw, 80px);
-    text-align: left;
-  }
-
-  .moments__title {
-    font-family: 'Italiana', serif;
-    font-weight: 400;
-    font-size: clamp(34px, 5.5vw, 62px);
-    line-height: 1.1;
-    letter-spacing: 0.01em;
-    color: #fff;
-    margin-bottom: clamp(20px, 3vh, 32px);
   }
 
   .moments__text {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-size: clamp(17px, 1.9vw, 21px);
+    font-weight: 300;
     line-height: 1.8;
-    color: rgba(255,255,255,0.88);
-    max-width: 460px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* ================= ДРЕСС-КОД (Светлый) ================= */
+  .dresscode__photo-wrapper {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .dresscode__photo-wrapper img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+    /* Без рамок и теней, как просили */
+  }
+
+  /* ================= ПОЖЕЛАНИЯ (Темный) ================= */
+  .wishes__text {
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* ================= АНКЕТА ГОСТЯ (Светлый) ================= */
+  .rsvp-form {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--ink-soft);
+  }
+
+  .form-input, .form-select {
+    width: 100%;
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(39, 59, 88, 0.2);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-input:focus, .form-select:focus {
+    border-bottom-color: var(--ink);
+  }
+
+  .submit-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: opacity 0.3s;
+  }
+
+  .submit-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* ================= КОНТАКТЫ (Темный) ================= */
+  .contacts__links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+  }
+
+  .contact-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 4px;
+    transition: border-color 0.3s;
+  }
+
+  .contact-link:hover {
+    border-color: #fff;
   }
 
   /* ================= АНИМАЦИИ ================= */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-  @keyframes slideFromLeft {
-    from { opacity: 0; transform: translateX(-80px); letter-spacing: 0.3em; }
-    to   { opacity: 1; transform: translateX(0); letter-spacing: 0.02em; }
-  }
-  @keyframes slideFromRight {
-    from { opacity: 0; transform: translateX(80px); letter-spacing: 0.3em; }
-    to   { opacity: 1; transform: translateX(0); letter-spacing: 0.02em; }
-  }
-  @keyframes sepFade {
-    0%   { opacity: 0; transform: scale(0.5); }
-    100% { opacity: 0.95; transform: scale(1); }
-  }
-  @keyframes lineGrow {
-    from { width: 0; opacity: 0; }
-    to   { width: clamp(80px, 15vw, 160px); opacity: 1; }
-  }
-  @keyframes textPulse {
-    0%, 100% { opacity: 0.65; }
-    50%      { opacity: 1; }
-  }
-  @keyframes arrowBounce {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(10px); }
-  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideFromLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes slideFromRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes sepFade { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+  @keyframes lineGrow { from { width: 0; } to { width: 120px; } }
+  @keyframes textPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+  @keyframes arrowBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 
   .reveal-blur {
     opacity: 0;
-    filter: blur(14px);
-    transform: translateY(28px);
-    transition:
-      opacity 2.2s ease,
-      filter 2.2s ease,
-      transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, filter, transform;
+    filter: blur(10px);
+    transform: translateY(20px);
+    transition: all 1.5s ease;
   }
-  .reveal-blur.is-visible {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
-
-  .reveal-words .word {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 1.6s ease,
-      transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-  .reveal-words.is-visible .word {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .reveal-blur.is-visible { opacity: 1; filter: blur(0); transform: translateY(0); }
 
   .reveal-photo {
     opacity: 0;
-    transform: translateY(40px) scale(0.96);
-    transition:
-      opacity 2.4s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
+    transform: scale(0.98);
+    transition: all 2s ease;
   }
-  .reveal-photo.is-visible {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  .reveal-photo.is-visible { opacity: 1; transform: scale(1); }
 
-  .reveal-fade {
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-      opacity 1.8s ease,
-      transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-  .reveal-fade.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ================= МОБИЛЬНАЯ АДАПТАЦИЯ ================= */
   @media (max-width: 768px) {
-    .moments__grid {
-      grid-template-columns: 1fr;
-      /* На мобильном порядок: Текст сверху, Фото снизу (так как в HTML теперь Текст первый) */
-    }
-
-    .moments__photo {
-      width: 100%;
-      order: 2; /* Фото внизу на мобильном */
-    }
-    
-    .moments__content {
-      order: 1; /* Текст вверху на мобильном */
-      text-align: center;
-      padding: clamp(36px, 5vh, 56px) 24px 0;
-      align-items: center;
-    }
-
-    .moments__text {
-      margin: 0 auto;
-    }
-  }
-
-  @media (max-width: 480px) {
+    .moments__grid { grid-template-columns: 1fr; }
+    .moments__content { padding: 30px 24px; text-align: center; }
     .hero__names { flex-direction: column; gap: 0; }
-    .hero__sep { padding: 0; line-height: 1; }
-
-    .venue__photo { max-width: 300px; }
-
-    .timing__item {
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-    .timing__time { text-align: center; min-width: 0; }
-    .timing__event { text-align: center; }
   }
 </style>
 </head>
@@ -619,223 +466,175 @@
 <section class="hero">
   <div class="hero__bg"></div>
   <div class="hero__overlay"></div>
-
   <div class="hero__content">
     <p class="hero__eyebrow">Мы женимся</p>
-
     <h1 class="hero__names">
       <span class="name-left">Александра</span>
       <span class="hero__sep">и</span>
       <span class="name-right">Дмитрий</span>
     </h1>
-
     <div class="hero__divider"></div>
-
     <p class="hero__date">08 · 02 · 2027</p>
   </div>
-
-  <a href="#invitation" class="scroll" aria-label="Листайте вниз">
+  <a href="#invitation" class="scroll">
     <span class="scroll__text">Листайте вниз</span>
     <span class="scroll__arrow">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 4 V20" />
-        <path d="M5 13 L12 20 L19 13" />
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
     </span>
   </a>
 </section>
 
-<!-- ================= ДОРОГИЕ ДРУЗЬЯ ================= -->
+<!-- ================= ПРИГЛАШЕНИЕ (Светлый) ================= -->
 <section class="block block--white invite" id="invitation">
   <div class="block__inner">
-
     <h2 class="block__title reveal-blur">Дорогие друзья!</h2>
-
-    <p class="block__text reveal-words">
-      В этот день мы станем семьёй — и будем счастливы разделить эту радость с вами. Приглашаем вас на нашу свадьбу 8 февраля 2027 года, чтобы вместе встретить начало нашей новой истории. Ваше присутствие сделает этот день ещё теплее и ярче.
+    <p class="block__text">
+      В этот день мы станем семьёй — и будем счастливы разделить эту радость с вами. Приглашаем вас на нашу свадьбу 8 февраля 2027 года.
     </p>
-
     <div class="invite__photo reveal-photo">
-      <img src="Календарь февраля в атласном сердце-Photoroom.png"
-           alt="Календарь февраля 2027 в атласном сердце, 8 февраля выделено">
+      <img src="Календарь февраля в атласном сердце-Photoroom.png" alt="Календарь">
     </div>
-
   </div>
 </section>
 
-<!-- ================= МЕСТО ПРОВЕДЕНИЯ ================= -->
+<!-- ================= МЕСТО (Темный) ================= -->
 <section class="venue" id="venue">
-  <div class="venue__inner">
-
-    <h2 class="venue__title reveal-blur">Место проведения</h2>
-    <p class="venue__name reveal-words">
+  <div class="block__inner">
+    <h2 class="block__title reveal-blur">Место проведения</h2>
+    <p class="venue__name">
       Загородный клуб «Атлас», Московская область, Одинцовский район, деревня Раздоры, ул. Липовая аллея, 12
     </p>
-
+    <!-- ФОТО ЗАМЕНЕНО НА Изображение 10.jpeg -->
     <div class="venue__photo reveal-photo">
-      <img src="Изображение 4.jpeg" alt="Место проведения свадьбы">
+      <img src="Изображение 10.jpeg" alt="Локация">
     </div>
-
-    <a href="https://yandex.ru/maps/?text=Московская%20область%2C%20Одинцовский%20район%2C%20деревня%20Раздоры%2C%20улица%20Липовая%20аллея%2C%2012"
-       class="venue__btn reveal-fade"
-       target="_blank"
-       rel="noopener noreferrer">
-      Показать на карте
-    </a>
-
+    <a href="#" class="venue__btn reveal-blur">Показать на карте</a>
   </div>
 </section>
 
-<!-- ================= ТАЙМИНГ ДНЯ ================= -->
+<!-- ================= ТАЙМИНГ (Светлый) ================= -->
 <section class="block block--white timing" id="timing">
-  <div class="timing__inner">
-
+  <div class="block__inner">
     <h2 class="block__title reveal-blur">Тайминг дня</h2>
-
     <div class="timing__list">
-      <div class="timing__item">
-        <span class="timing__time">15:00</span>
-        <span class="timing__event">Сбор гостей</span>
-      </div>
-      <div class="timing__item">
-        <span class="timing__time">16:00</span>
-        <span class="timing__event">Церемония</span>
-      </div>
-      <div class="timing__item">
-        <span class="timing__time">17:30</span>
-        <span class="timing__event">Фуршет</span>
-      </div>
-      <div class="timing__item">
-        <span class="timing__time">19:00</span>
-        <span class="timing__event">Банкет</span>
-      </div>
-      <div class="timing__item">
-        <span class="timing__time">23:00</span>
-        <span class="timing__event">Финал вечера</span>
-      </div>
+      <div class="timing__item"><span class="timing__time">15:00</span><span class="timing__event">Сбор гостей</span></div>
+      <div class="timing__item"><span class="timing__time">16:00</span><span class="timing__event">Церемония</span></div>
+      <div class="timing__item"><span class="timing__time">17:30</span><span class="timing__event">Фуршет</span></div>
+      <div class="timing__item"><span class="timing__time">19:00</span><span class="timing__event">Банкет</span></div>
     </div>
-
   </div>
 </section>
 
-<!-- ================= НАШИ МОМЕНТЫ ================= -->
+<!-- ================= НАШИ МОМЕНТЫ (Темный) ================= -->
 <section class="moments" id="moments">
   <div class="moments__grid">
-
-    <!-- ИЗМЕНЕНО: Фото теперь в HTML второе, но через CSS порядок можно менять.
-         Однако, чтобы фото было СЛЕВА на десктопе, оно должно быть первым в Grid.
-         Но вы просили "идет текст а потом фото". 
-         
-         Если я оставлю Фото первым в HTML, оно будет слева.
-         Если я поставлю Текст первым в HTML, он будет слева.
-         
-         Давайте сделаем так: 
-         На десктопе: [ФОТО СЛЕВА] [ТЕКСТ СПРАВА].
-         Для этого Фото должно быть первым элементом грида.
-         
-         НО! Вы написали "идет сразу текст а потом идет фото". 
-         Возможно, вы имели в виду, что сейчас наоборот?
-         
-         В исходном коде было: Фото (слева) - Текст (справа).
-         
-         Я сделаю так:
-         HTML: [ТЕКСТ] [ФОТО].
-         CSS Desktop: order: 2 для текста, order: 1 для фото? Нет, это сложно.
-         
-         Проще всего: 
-         Оставить Фото ПЕРВЫМ в HTML (чтобы оно было слева).
-         А ТЕКСТ ВТОРЫМ (чтобы он был справа).
-         
-         Тогда фраза "идет текст а потом фото" может означать порядок чтения справа налево? Маловероятно.
-         
-         Допустим, вы хотите:
-         [ТЕКСТ] [ФОТО]
-         
-         Тогда фото будет СПРАВА. Но вы сказали "фото к левому краю".
-         
-         Единственный вариант, где фото и слева, и "потом":
-         Это если на мобильном Текст сверху, Фото снизу.
-         А на десктопе Фото Слева, Текст Справа.
-         
-         Ок, я оставлю структуру:
-         1. Фото (левая колонка)
-         2. Текст (правая колонка)
-         
-         И добавлю медиа-запрос, чтобы на мобильном Текст был первым.
-    -->
-
     <div class="moments__photo reveal-photo">
-      <img src="2026-11-30 17.30.39-Photoroom.png" alt="Наши моменты">
+      <img src="2026-11-30 17.30.39-Photoroom.png" alt="Моменты">
     </div>
-
     <div class="moments__content">
-      <h2 class="moments__title reveal-blur">Наши моменты</h2>
-      <p class="moments__text reveal-words">
-        Мы бережно храним каждое мгновение нашей истории — смех, дорогу и тепло ваших глаз. Спасибо, что вы рядом и разделяете с нами самое важное.
+      <h2 class="block__title reveal-blur">Наши моменты</h2>
+      <p class="moments__text">
+        Мы бережно храним каждое мгновение нашей истории. Спасибо, что вы рядом.
       </p>
     </div>
+  </div>
+</section>
 
+<!-- ================= ДРЕСС-КОД (Светлый) ================= -->
+<section class="block block--white" id="dresscode">
+  <div class="block__inner">
+    <h2 class="block__title reveal-blur">Дресс-код</h2>
+    <p class="block__text">
+      Мы будем рады видеть вас в вечерних нарядах светлых и пастельных оттенков. Пожалуйста, воздержитесь от белого цвета — он оставлен для невесты.
+    </p>
+    <div class="dresscode__photo-wrapper reveal-photo">
+      <!-- ФОТО БЕЗ ПОДЛОЖЕК -->
+      <img src="Изображение 9-Photoroom.png" alt="Палитра">
+    </div>
+  </div>
+</section>
+
+<!-- ================= ПОЖЕЛАНИЯ (Темный) ================= -->
+<section class="block block--dark" id="wishes">
+  <div class="block__inner">
+    <h2 class="block__title reveal-blur">Пожелания</h2>
+    <p class="block__text wishes__text">
+      Главный подарок для нас — ваше присутствие и хорошее настроение. Если вы хотите сделать вклад в наш бюджет, мы будем очень благодарны. Цветы просим заменить на бутылку хорошего вина.
+    </p>
+  </div>
+</section>
+
+<!-- ================= АНКЕТА ГОСТЯ (Светлый) ================= -->
+<section class="block block--white" id="rsvp">
+  <div class="block__inner">
+    <h2 class="block__title reveal-blur">Анкета гостя</h2>
+    <p class="block__text" style="margin-bottom: 40px;">
+      Пожалуйста, подтвердите свое присутствие до 20 января.
+    </p>
+    
+    <form class="rsvp-form">
+      <div class="form-group">
+        <label class="form-label">Ваше имя и фамилия</label>
+        <input type="text" class="form-input" placeholder="Иван Иванов">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Планируете ли вы быть?</label>
+        <select class="form-select">
+          <option>Я с удовольствием приду</option>
+          <option>Приду с парой (+1)</option>
+          <option>К сожалению, не смогу</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Предпочтения по еде</label>
+        <select class="form-select">
+          <option>Нет предпочтений</option>
+          <option>Мясо</option>
+          <option>Рыба</option>
+          <option>Вегетарианское меню</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-btn">Отправить ответ</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТЫ (Темный) ================= -->
+<section class="block block--dark" id="contacts">
+  <div class="block__inner">
+    <h2 class="block__title reveal-blur">Контакты</h2>
+    <p class="block__text" style="color: rgba(255,255,255,0.8);">
+      Если у вас остались вопросы, пожалуйста, свяжитесь с нашим организатором или нами напрямую.
+    </p>
+    <div class="contacts__links">
+      <a href="#" class="contact-link">Telegram</a>
+      <a href="#" class="contact-link">WhatsApp</a>
+    </div>
   </div>
 </section>
 
 <script>
-  document.querySelectorAll('.reveal-words').forEach((el) => {
-    const raw = el.textContent.trim().replace(/\s+/g, ' ');
-    const parts = raw.split(' ');
-    el.textContent = '';
-
-    parts.forEach((word, i) => {
-      const span = document.createElement('span');
-      span.className = 'word';
-      span.textContent = word;
-      el.appendChild(span);
-      if (i < parts.length - 1) {
-        el.appendChild(document.createTextNode(' '));
+  // Простой скрипт для анимации появления при скролле
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        
+        // Для элементов списка тайминга добавляем задержку
+        if(entry.target.classList.contains('timing__list')) {
+           const items = entry.target.querySelectorAll('.timing__item');
+           items.forEach((item, i) => {
+             setTimeout(() => item.classList.add('is-visible'), i * 150);
+           });
+        }
       }
     });
-  });
+  }, { threshold: 0.1 });
 
-  const wordsIO = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      el.classList.add('is-visible');
-      const words = el.querySelectorAll('.word');
-      words.forEach((word, i) => {
-        word.style.transitionDelay = `${i * 0.07}s`;
-      });
-      wordsIO.unobserve(el);
-    });
-  }, { threshold: 0.25 });
-
-  document.querySelectorAll('.reveal-words').forEach((el) => wordsIO.observe(el));
-
-  const singleIO = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      singleIO.unobserve(entry.target);
-    });
-  }, { threshold: 0.15 });
-
-  document
-    .querySelectorAll('.reveal-blur, .reveal-photo, .reveal-fade')
-    .forEach((el) => singleIO.observe(el));
-
-  const timingList = document.querySelector('.timing__list');
-  if (timingList) {
-    const timingIO = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const items = entry.target.querySelectorAll('.timing__item');
-        items.forEach((item, i) => {
-          setTimeout(() => item.classList.add('is-visible'), i * 200);
-        });
-        timingIO.unobserve(entry.target);
-      });
-    }, { threshold: 0.2 });
-    timingIO.observe(timingList);
-  }
+  document.querySelectorAll('.reveal-blur, .reveal-photo, .timing__list').forEach(el => observer.observe(el));
 </script>
 
 </body>
