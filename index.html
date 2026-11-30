@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Приглашение на свадьбу</title>
+
+  <!-- Шрифты: Anton (плотный), Bebas Neue (узкий), Inter (тонкий современный) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@200;300;400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ---------- Базовые настройки ---------- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: #FDE8D3;
+      color: #FD9653;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Страница ---------- */
+    .page {
+      min-height: 100vh;
+      min-height: 100svh; /* корректно на мобильных с учётом адресной строки */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(24px, 6vw, 64px) clamp(16px, 5vw, 48px);
+      gap: clamp(20px, 4.5vw, 44px);
+    }
+
+    /* ---------- Фото ---------- */
+    .photo-wrap {
+      width: clamp(200px, 52vw, 420px);
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      /* без рамок и теней — просто фото */
+      animation: photoIn 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 0.2s;
+      will-change: opacity, transform, filter;
+    }
+
+    /* ---------- Тексты ---------- */
+    .texts {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(12px, 2.2vw, 22px);
+      max-width: 900px;
+    }
+
+    .text-line {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: fadeUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: opacity, transform;
+    }
+
+    /* «Когда мы ещё не знали…» — основной Anton */
+    .text-main {
+      font-family: 'Anton', 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 7.4vw, 68px);
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      animation-delay: 1.1s;
+    }
+
+    /* «Спойлер: мы поженимся» — Bebas Neue + тонкий Inter */
+    .text-spoiler {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 1.2vw, 12px);
+      animation-delay: 1.7s;
+    }
+
+    .spoiler-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      font-size: clamp(13px, 2.6vw, 20px);
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .spoiler-main {
+      font-family: 'Bebas Neue', 'Anton', sans-serif;
+      font-size: clamp(34px, 9vw, 82px);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    /* Тонкая декоративная линия */
+    .divider {
+      width: clamp(48px, 12vw, 90px);
+      height: 1px;
+      background-color: #FD9653;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 2.3s;
+    }
+
+    /* ---------- Анимации ---------- */
+    @keyframes photoIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(18px);
+        filter: blur(6px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ---------- Уважение к настройкам пользователя ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .photo,
+      .text-line,
+      .divider {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+
+    /* ---------- Адаптация ---------- */
+    /* Планшеты и небольшие экраны */
+    @media (max-width: 768px) {
+      .page {
+        gap: clamp(18px, 5vw, 32px);
+      }
+    }
+
+    /* Мобильные: вытянутая вёрстка */
+    @media (max-width: 480px) {
+      .page {
+        justify-content: flex-start;
+        padding-top: clamp(32px, 9vh, 64px);
+        padding-bottom: clamp(32px, 9vh, 64px);
+      }
+
+      .photo-wrap {
+        width: clamp(220px, 68vw, 300px);
+      }
+
+      .text-main {
+        font-size: clamp(26px, 8.4vw, 38px);
+      }
+
+      .spoiler-main {
+        font-size: clamp(30px, 10vw, 46px);
+      }
+
+      .spoiler-label {
+        letter-spacing: 0.24em;
+      }
+    }
+
+    /* Очень маленькие экраны */
+    @media (max-width: 340px) {
+      .text-main {
+        font-size: 22px;
+      }
+      .spoiler-main {
+        font-size: 26px;
+      }
+    }
+
+    /* Высокие экраны — вертикальное центрирование выглядит лучше */
+    @media (min-height: 800px) and (min-width: 481px) {
+      .page {
+        justify-content: center;
+      }
+    }
+
+    /* Альбомная ориентация на мобильных */
+    @media (max-height: 480px) and (orientation: landscape) {
+      .page {
+        flex-direction: row;
+        gap: clamp(20px, 5vw, 48px);
+        justify-content: center;
+        text-align: left;
+      }
+
+      .texts {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .text-spoiler,
+      .spoiler-label {
+        align-items: flex-start;
+      }
+
+      .photo-wrap {
+        width: clamp(160px, 34vw, 260px);
+        flex-shrink: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page">
+
+    <!-- ФОТО без рамок -->
+    <div class="photo-wrap">
+      <img
+        src="Ретро-камера с детским снимком-Photoroom.png"
+        alt="Ретро-камера с детским снимком"
+        class="photo"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+
+    <!-- ТЕКСТЫ -->
+    <div class="texts">
+
+      <p class="text-line text-main">Когда мы ещё не знали…</p>
+
+      <div class="text-line text-spoiler">
+        <span class="spoiler-label">Спойлер:</span>
+        <span class="spoiler-main">Мы поженимся</span>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
